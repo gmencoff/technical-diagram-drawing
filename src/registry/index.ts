@@ -7,6 +7,7 @@ import { rfBlockHandler } from './types/rf-block.js';
 import { rfPhaseShifterHandler } from './types/rf-phase-shifter.js';
 import { rfAttenuatorHandler } from './types/rf-attenuator.js';
 import { rfCombinerHandler } from './types/rf-combiner.js';
+import { rfAdcHandler, rfDacHandler } from './types/rf-converter.js';
 import { rfLnaHandler } from './types/rf-lna.js';
 import { rfTimeDelayHandler } from './types/rf-time-delay.js';
 import { antennaDualPolElementHandler } from './types/antenna-dual-pol-element.js';
@@ -41,6 +42,8 @@ export function createDefaultRegistry(): ObjectRegistry {
   registry.register(rfPhaseShifterHandler);
   registry.register(rfAttenuatorHandler);
   registry.register(rfCombinerHandler);
+  registry.register(rfAdcHandler);
+  registry.register(rfDacHandler);
   registry.register(rfLnaHandler);
   registry.register(rfTimeDelayHandler);
   registry.register(antennaDualPolElementHandler);

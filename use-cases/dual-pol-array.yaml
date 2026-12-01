@@ -27,3 +27,5 @@ objects:
       - type: rf.Combiner
         id: combiner
         inputPorts: 2
+      - type: rf.ADC
+        id: adc
