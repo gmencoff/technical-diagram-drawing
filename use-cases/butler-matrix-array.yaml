@@ -1,0 +1,102 @@
+# 4x4 Butler matrix feeding a 4-element array:
+#   90° hybrids -> crossover + 45° phase shifters -> 90° hybrids -> crossover
+#   -> antenna elements
+objects:
+  # A plain left-to-right group: the crossovers connect non-adjacent paths,
+  # so all wiring is listed explicitly below
+  - type: layout.Group
+    id: butler
+    direction: left-to-right
+    gap: 50
+    objects:
+      - type: rf.ParallelChain
+        id: stage1
+        count: 2
+        objects:
+          - type: rf.Block
+            id: hybrid
+            label: "90° Hybrid"
+            inputPorts: 2
+            outputPorts: 2
+      # Outer lines get the 45° phase shift while the middle lines cross
+      # over. The gap puts the shifters level with the outer hybrid ports.
+      - type: layout.Group
+        id: phaseColumn
+        direction: top-to-bottom
+        gap: 123.33
+        objects:
+          - type: rf.PhaseShifter
+            id: phaseShifter1
+          - type: rf.PhaseShifter
+            id: phaseShifter4
+      - type: rf.ParallelChain
+        id: stage2
+        count: 2
+        objects:
+          - type: rf.Block
+            id: hybrid
+            label: "90° Hybrid"
+            inputPorts: 2
+            outputPorts: 2
+      - type: rf.ParallelChain
+        id: elements
+        count: 4
+        objects:
+          - type: antenna.Element
+            id: element
+            orientation: right
+
+  - type: annotation.Text
+    id: phaseLabel1
+    anchor: phaseShifter1.center
+    content: "45°"
+    offsetY: -24
+    fontSize: 11
+
+  - type: annotation.Text
+    id: phaseLabel4
+    anchor: phaseShifter4.center
+    content: "45°"
+    offsetY: 34
+    fontSize: 11
+
+  - type: annotation.Rectangle
+    id: butlerBox
+    topLeft: stage1.1.hybrid.center
+    bottomRight: stage2.2.hybrid.center
+    padding: 60
+    # Stop just past the output stubs so the box clears the output crossover
+    paddingRight: 48
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: butlerLabel
+    anchor: butlerBox.top
+    content: "4×4 Butler Matrix"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+connections:
+  # Stage 1 -> phase shifters (outer lines) and crossover (middle lines)
+  - from: stage1.1.hybrid.output[0]
+    to: phaseShifter1.input
+  - from: stage1.1.hybrid.output[1]
+    to: stage2.2.hybrid.input[0]
+  - from: stage1.2.hybrid.output[0]
+    to: stage2.1.hybrid.input[1]
+  - from: stage1.2.hybrid.output[1]
+    to: phaseShifter4.input
+  - from: phaseShifter1.output
+    to: stage2.1.hybrid.input[0]
+  - from: phaseShifter4.output
+    to: stage2.2.hybrid.input[1]
+  # Stage 2 -> elements, with the middle lines crossed over
+  - from: stage2.1.hybrid.output[0]
+    to: elements.1.element.port
+  - from: stage2.1.hybrid.output[1]
+    to: elements.3.element.port
+  - from: stage2.2.hybrid.output[0]
+    to: elements.2.element.port
+  - from: stage2.2.hybrid.output[1]
+    to: elements.4.element.port
