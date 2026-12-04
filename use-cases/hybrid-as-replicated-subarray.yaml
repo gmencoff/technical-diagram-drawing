@@ -1,0 +1,48 @@
+# Hybrid array (4 elements, partially connected 4-to-2) drawn as a
+# phased.ReplicatedSubarray: one subarray replicated across a 2x1 grid
+objects:
+  - type: rf.ParallelChain
+    id: subarrays
+    count: 2
+    objects:
+      - type: rf.ParallelChain
+        id: elements
+        count: 2
+        objects:
+          - type: antenna.Element
+            id: element
+          - type: rf.PhaseShifter
+            id: phaseShifter
+          - type: rf.Attenuator
+            id: attenuator
+      - type: rf.Combiner
+        id: combiner
+        inputPorts: 2
+
+  - type: annotation.Rectangle
+    id: subarrayBox
+    topLeft: subarrays.1.elements.1.phaseShifter.center
+    bottomRight: subarrays.1.elements.2.attenuator.center
+    padding: 25
+    paddingLeft: 92
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: subarrayLabel
+    anchor: subarrayBox.top
+    content: "Subarray"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+  - type: annotation.Brace
+    id: gridBrace
+    from: subarrays.1.elements.1.phaseShifter.center
+    to: subarrays.2.elements.2.phaseShifter.center
+    side: left
+    offset: 106
+    depth: 8
+    padding: 25
+    label: "Subarray Grid"
+    fontWeight: bold

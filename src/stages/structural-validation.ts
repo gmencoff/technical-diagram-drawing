@@ -12,7 +12,34 @@ export function structuralValidation(doc: AuthoringDocument): PipelineError[] {
   const seenIds = new Set<string>();
   validateObjects(doc.objects, 'objects', null, seenIds, errors);
 
+  if (doc.connections !== undefined) {
+    validateConnections(doc.connections, errors);
+  }
+
   return errors;
+}
+
+function validateConnections(connections: unknown, errors: PipelineError[]): void {
+  if (!Array.isArray(connections)) {
+    errors.push(new PipelineError('structural-validation', '"connections" must be an array'));
+    return;
+  }
+
+  for (let i = 0; i < connections.length; i++) {
+    const conn = connections[i] as Record<string, unknown>;
+    const path = `connections[${i}]`;
+
+    if (typeof conn !== 'object' || conn === null) {
+      errors.push(new PipelineError('structural-validation', `${path} must be an object`));
+      continue;
+    }
+
+    for (const key of ['from', 'to']) {
+      if (typeof conn[key] !== 'string' || (conn[key] as string).length === 0) {
+        errors.push(new PipelineError('structural-validation', `${path} must have a non-empty "${key}" string`));
+      }
+    }
+  }
 }
 
 function validateObjects(objects: unknown[], prefix: string, parentId: string | null, seenIds: Set<string>, errors: PipelineError[]): void {

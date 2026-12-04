@@ -1,0 +1,90 @@
+objects:
+  - type: rf.SeriesChain
+    id: hybridArray
+    # A/D-to-beamformer wiring is fully connected, so it is listed explicitly
+    autoConnect: false
+    objects:
+      - type: rf.ParallelChain
+        id: subarrays
+        count: 2
+        objects:
+          - type: rf.ParallelChain
+            id: elements
+            count: 2
+            objects:
+              - type: antenna.Element
+                id: element
+              - type: rf.PhaseShifter
+                id: phaseShifter
+              - type: rf.Attenuator
+                id: attenuator
+          - type: rf.Combiner
+            id: combiner
+            inputPorts: 2
+          - type: rf.ADC
+            id: adc
+          - type: rf.Splitter
+            id: splitter
+      # Digital beamformer: one branch per output, each summing a weighted
+      # copy of both A/D outputs
+      - type: rf.ParallelChain
+        id: dbf
+        count: 2
+        objects:
+          - type: rf.ParallelChain
+            id: paths
+            count: 2
+            objects:
+              - type: rf.PhaseShifter
+                id: phaseShifter
+              - type: rf.Attenuator
+                id: attenuator
+          - type: rf.Combiner
+            id: sum
+            inputPorts: 2
+
+  - type: annotation.Rectangle
+    id: analogBox
+    topLeft: subarrays.1.elements.1.phaseShifter.center
+    bottomRight: subarrays.2.elements.2.attenuator.center
+    padding: 25
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: analogLabel
+    anchor: analogBox.top
+    content: "Analog Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+  - type: annotation.Rectangle
+    id: digitalBox
+    topLeft: dbf.1.paths.1.phaseShifter.center
+    bottomRight: dbf.2.sum.center
+    paddingTop: 25
+    paddingBottom: 70
+    paddingLeft: 90
+    paddingRight: 17
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: digitalLabel
+    anchor: digitalBox.top
+    content: "Digital Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+# Fully connect the A/Ds to the beamformer: each A/D splitter feeds one path
+# in each output branch (top path from A/D 1, bottom path from A/D 2)
+connections:
+  - from: subarrays.1.splitter.output[0]
+    to: dbf.1.paths.1.phaseShifter.input
+  - from: subarrays.1.splitter.output[1]
+    to: dbf.2.paths.1.phaseShifter.input
+  - from: subarrays.2.splitter.output[0]
+    to: dbf.1.paths.2.phaseShifter.input
+  - from: subarrays.2.splitter.output[1]
+    to: dbf.2.paths.2.phaseShifter.input

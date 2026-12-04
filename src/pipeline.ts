@@ -6,7 +6,7 @@ import { registryLookup } from './stages/registry-lookup.js';
 import { localValidation } from './stages/local-validation.js';
 import { semanticExpansion } from './stages/semantic-expansion.js';
 import { buildSymbolTable } from './stages/symbol-table.js';
-import { referenceValidation } from './stages/reference-validation.js';
+import { referenceValidation, connectionValidation } from './stages/reference-validation.js';
 import { layout } from './stages/layout.js';
 import { svgGeneration } from './stages/svg-generation.js';
 import { svgSerialization } from './stages/svg-serialization.js';
@@ -46,7 +46,10 @@ export function renderDiagram(yamlSource: string): PipelineResult {
   const sceneGraph = semanticExpansion(doc, handlers, registry);
   const symbolTable = buildSymbolTable(sceneGraph);
 
-  const refErrors = referenceValidation(sceneGraph, symbolTable, handlers);
+  const refErrors = [
+    ...referenceValidation(sceneGraph, symbolTable, handlers),
+    ...connectionValidation(doc.connections ?? [], sceneGraph),
+  ];
   if (refErrors.length > 0) {
     return { success: false, errors: refErrors };
   }

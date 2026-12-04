@@ -1,0 +1,53 @@
+# 3-input, 2-output beamforming network:
+#   inputs 1 and 2 -> output 1
+#   inputs 2 and 3 -> output 2
+# Input 2 is shared, so it is split; inputs 1 and 3 pass straight through on
+# wires that line up with the splitter.
+objects:
+  - type: rf.SeriesChain
+    id: bfn
+    # The input column feeds non-adjacent paths, so its wiring is listed
+    # explicitly
+    autoConnect: false
+    objects:
+      # Input column: the gap puts the wires level with the input 1 and
+      # input 3 paths, with the splitter centered between them
+      - type: layout.Group
+        id: inputColumn
+        direction: top-to-bottom
+        gap: 120
+        objects:
+          - type: rf.Wire
+            id: input1Wire
+          - type: rf.Splitter
+            id: input2Splitter
+          - type: rf.Wire
+            id: input3Wire
+      # One branch per output, each combining weighted copies of its inputs
+      - type: rf.ParallelChain
+        id: outputs
+        count: 2
+        objects:
+          - type: rf.ParallelChain
+            id: paths
+            count: 2
+            objects:
+              - type: rf.PhaseShifter
+                id: phaseShifter
+              - type: rf.Attenuator
+                id: attenuator
+          - type: rf.Combiner
+            id: combiner
+            inputPorts: 2
+
+# Path map: outputs.1.paths.1 = input 1, outputs.1.paths.2 = input 2,
+#           outputs.2.paths.1 = input 2, outputs.2.paths.2 = input 3
+connections:
+  - from: input1Wire.output
+    to: outputs.1.paths.1.phaseShifter.input
+  - from: input2Splitter.output[0]
+    to: outputs.1.paths.2.phaseShifter.input
+  - from: input2Splitter.output[1]
+    to: outputs.2.paths.1.phaseShifter.input
+  - from: input3Wire.output
+    to: outputs.2.paths.2.phaseShifter.input

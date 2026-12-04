@@ -22,10 +22,47 @@ objects:
           - type: rf.Combiner
             id: polCombiner
             inputPorts: 2
+          - type: rf.ADC
+            id: adc
           - type: rf.TimeDelay
             id: timeDelay
+          - type: rf.Attenuator
+            id: attenuator
       - type: rf.Combiner
         id: combiner
         inputPorts: 2
-      - type: rf.ADC
-        id: adc
+
+  - type: annotation.Rectangle
+    id: analogBox
+    topLeft: subarrays.1.channels.1.feeds.1.phaseShifter.center
+    bottomRight: subarrays.2.channels.2.polCombiner.center
+    padding: 25
+    paddingRight: 17
+    paddingBottom: 70
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: analogLabel
+    anchor: analogBox.top
+    content: "Analog Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+  - type: annotation.Rectangle
+    id: digitalBox
+    topLeft: subarrays.1.channels.1.timeDelay.center
+    bottomRight: subarrays.2.channels.2.attenuator.center
+    paddingTop: 70
+    paddingBottom: 70
+    paddingLeft: 26
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: digitalLabel
+    anchor: digitalBox.top
+    content: "Digital Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 400">
+  <g id="inputs.1.splitter">
+    <rect x="50" y="140" width="30" height="30" stroke="#333" stroke-width="1.5" fill="none" />
+    <line x1="45" y1="155" x2="65" y2="155" stroke="#333" stroke-width="1.5" />
+    <line x1="65" y1="155" x2="80" y2="150" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="150" x2="85" y2="150" stroke="#333" stroke-width="1.5" />
+    <line x1="65" y1="155" x2="80" y2="160" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="160" x2="85" y2="160" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="inputs.2.splitter">
+    <rect x="50" y="230" width="30" height="30" stroke="#333" stroke-width="1.5" fill="none" />
+    <line x1="45" y1="245" x2="65" y2="245" stroke="#333" stroke-width="1.5" />
+    <line x1="65" y1="245" x2="80" y2="240" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="240" x2="85" y2="240" stroke="#333" stroke-width="1.5" />
+    <line x1="65" y1="245" x2="80" y2="250" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="250" x2="85" y2="250" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.1.paths.1.phaseShifter">
+    <circle cx="125" cy="65" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M108.02943725152286 81.97056274847714 L141.97056274847714 48.029437251522864" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M141.97056274847714 48.029437251522864 L140.11440744786245 53.59790315336693 L136.40209684663307 49.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="65" x2="110" y2="65" stroke="#333" stroke-width="1.5" />
+    <line x1="140" y1="65" x2="145" y2="65" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.1.paths.1.attenuator">
+    <rect x="170" y="54" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M170 65 L174.4 65 L175.5 61.7 L177.70000000000002 68.3 L179.9 61.7 L182.1 68.3 L184.3 61.7 L186.5 68.3 L187.6 65 L192 65" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M164.02943725152286 81.97056274847714 L197.97056274847714 48.029437251522864" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M197.97056274847714 48.029437251522864 L196.11440744786245 53.59790315336693 L192.40209684663307 49.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="165" y1="65" x2="170" y2="65" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="65" x2="197" y2="65" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.1.paths.2.phaseShifter">
+    <circle cx="125" cy="155" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M108.02943725152286 171.97056274847714 L141.97056274847714 138.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M141.97056274847714 138.02943725152286 L140.11440744786245 143.59790315336693 L136.40209684663307 139.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="155" x2="110" y2="155" stroke="#333" stroke-width="1.5" />
+    <line x1="140" y1="155" x2="145" y2="155" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.1.paths.2.attenuator">
+    <rect x="170" y="144" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M170 155 L174.4 155 L175.5 151.7 L177.70000000000002 158.3 L179.9 151.7 L182.1 158.3 L184.3 151.7 L186.5 158.3 L187.6 155 L192 155" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M164.02943725152286 171.97056274847714 L197.97056274847714 138.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M197.97056274847714 138.02943725152286 L196.11440744786245 143.59790315336693 L192.40209684663307 139.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="165" y1="155" x2="170" y2="155" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="155" x2="197" y2="155" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.1.combiner">
+    <circle cx="237" cy="110" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <text x="237" y="115.6" font-size="16" font-family="sans-serif" font-weight="bold" fill="#333" text-anchor="middle">Σ</text>
+    <line x1="217" y1="105" x2="222.85786437626905" y2="105" stroke="#333" stroke-width="1.5" />
+    <line x1="217" y1="115" x2="222.85786437626905" y2="115" stroke="#333" stroke-width="1.5" />
+    <line x1="252" y1="110" x2="257" y2="110" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.2.paths.1.phaseShifter">
+    <circle cx="125" cy="245" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M108.02943725152286 261.97056274847716 L141.97056274847714 228.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M141.97056274847714 228.02943725152286 L140.11440744786245 233.59790315336693 L136.40209684663307 229.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="245" x2="110" y2="245" stroke="#333" stroke-width="1.5" />
+    <line x1="140" y1="245" x2="145" y2="245" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.2.paths.1.attenuator">
+    <rect x="170" y="234" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M170 245 L174.4 245 L175.5 241.7 L177.70000000000002 248.3 L179.9 241.7 L182.1 248.3 L184.3 241.7 L186.5 248.3 L187.6 245 L192 245" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M164.02943725152286 261.97056274847716 L197.97056274847714 228.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M197.97056274847714 228.02943725152286 L196.11440744786245 233.59790315336693 L192.40209684663307 229.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="165" y1="245" x2="170" y2="245" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="245" x2="197" y2="245" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.2.paths.2.phaseShifter">
+    <circle cx="125" cy="335" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M108.02943725152286 351.97056274847716 L141.97056274847714 318.02943725152284" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M141.97056274847714 318.02943725152284 L140.11440744786245 323.5979031533669 L136.40209684663307 319.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="335" x2="110" y2="335" stroke="#333" stroke-width="1.5" />
+    <line x1="140" y1="335" x2="145" y2="335" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.2.paths.2.attenuator">
+    <rect x="170" y="324" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M170 335 L174.4 335 L175.5 331.7 L177.70000000000002 338.3 L179.9 331.7 L182.1 338.3 L184.3 331.7 L186.5 338.3 L187.6 335 L192 335" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M164.02943725152286 351.97056274847716 L197.97056274847714 318.02943725152284" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M197.97056274847714 318.02943725152284 L196.11440744786245 323.5979031533669 L192.40209684663307 319.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="165" y1="335" x2="170" y2="335" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="335" x2="197" y2="335" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="outputs.2.combiner">
+    <circle cx="237" cy="290" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <text x="237" y="295.6" font-size="16" font-family="sans-serif" font-weight="bold" fill="#333" text-anchor="middle">Σ</text>
+    <line x1="217" y1="285" x2="222.85786437626905" y2="285" stroke="#333" stroke-width="1.5" />
+    <line x1="217" y1="295" x2="222.85786437626905" y2="295" stroke="#333" stroke-width="1.5" />
+    <line x1="252" y1="290" x2="257" y2="290" stroke="#333" stroke-width="1.5" />
+  </g>
+  <line x1="145" y1="65" x2="165" y2="65" stroke="#333" stroke-width="1.5" />
+  <line x1="145" y1="155" x2="165" y2="155" stroke="#333" stroke-width="1.5" />
+  <line x1="197" y1="65" x2="217" y2="105" stroke="#333" stroke-width="1.5" />
+  <line x1="197" y1="155" x2="217" y2="115" stroke="#333" stroke-width="1.5" />
+  <line x1="145" y1="245" x2="165" y2="245" stroke="#333" stroke-width="1.5" />
+  <line x1="145" y1="335" x2="165" y2="335" stroke="#333" stroke-width="1.5" />
+  <line x1="197" y1="245" x2="217" y2="285" stroke="#333" stroke-width="1.5" />
+  <line x1="197" y1="335" x2="217" y2="295" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="150" x2="105" y2="65" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="160" x2="105" y2="245" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="240" x2="105" y2="155" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="250" x2="105" y2="335" stroke="#333" stroke-width="1.5" />
+</svg>

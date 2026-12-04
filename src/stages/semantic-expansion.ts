@@ -9,7 +9,8 @@ export interface ExpansionResult {
 
 export function semanticExpansion(doc: AuthoringDocument, handlers: Map<string, ObjectTypeHandler>, registry: HandlerLookup): SceneGraph {
   const result = expandObjects(doc.objects, handlers, registry);
-  return { nodes: result.nodes, connections: result.connections };
+  const explicitConnections = (doc.connections ?? []).map(c => ({ from: c.from, to: c.to }));
+  return { nodes: result.nodes, connections: [...result.connections, ...explicitConnections] };
 }
 
 function expandObjects(objects: AuthoringObject[], handlers: Map<string, ObjectTypeHandler>, registry: HandlerLookup): ExpansionResult {

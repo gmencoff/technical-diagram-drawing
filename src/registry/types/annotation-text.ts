@@ -29,6 +29,10 @@ export const annotationTextHandler: ObjectTypeHandler = {
       required: false,
       shortDescription: 'Text fill color',
     }),
+    fontWeight: new StringPropertyDefinition({
+      required: false,
+      shortDescription: 'Font weight (e.g. bold)',
+    }),
   } satisfies Record<string, PropertyDefinition>,
 
   expand(obj: AuthoringObject): SceneGraphNode {
@@ -47,6 +51,7 @@ export const annotationTextHandler: ObjectTypeHandler = {
         offsetY: obj.offsetY ?? -8,
         fontSize: obj.fontSize,
         fill: obj.fill,
+        fontWeight: obj.fontWeight,
       },
     };
   },
@@ -65,6 +70,7 @@ export const annotationTextHandler: ObjectTypeHandler = {
       content,
       fontSize: node.properties.fontSize as number | undefined,
       fill: (node.properties.fill as string) ?? '#333',
+      fontWeight: node.properties.fontWeight as string | undefined,
       textAnchor: 'middle',
     }];
   },

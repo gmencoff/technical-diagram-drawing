@@ -1,0 +1,35 @@
+objects:
+  - type: rf.SeriesChain
+    id: array
+    objects:
+      - type: rf.ParallelChain
+        id: elements
+        count: 4
+        objects:
+          - type: antenna.Element
+            id: element
+          - type: rf.ADC
+            id: adc
+          - type: rf.PhaseShifter
+            id: phaseShifter
+          - type: rf.Attenuator
+            id: attenuator
+      - type: rf.Combiner
+        id: combiner
+        inputPorts: 4
+
+  - type: annotation.Rectangle
+    id: digitalBox
+    topLeft: elements.1.phaseShifter.center
+    bottomRight: elements.4.attenuator.center
+    padding: 25
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: digitalLabel
+    anchor: digitalBox.top
+    content: "Digital Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold

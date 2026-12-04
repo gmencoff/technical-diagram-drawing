@@ -150,6 +150,10 @@ export const rfParallelChainHandler: ObjectTypeHandler = {
     return { nodes: allNodes, connections: allConnections };
   },
 
+  getChainGaps(): { inputGap: number; outputGap: number } {
+    return { inputGap: 15, outputGap: 15 };
+  },
+
   layoutChildren(node: SceneGraphNode, sceneGraph: SceneGraph, offsetX: number, offsetY: number, registry: HandlerLookup): CompositeLayoutResult {
     const count = (node.properties.count as number) || 1;
     const childIds = (node.properties.childIds as string[]) || [];

@@ -1,0 +1,40 @@
+objects:
+  - type: rf.SeriesChain
+    id: bfn
+    # Splitter-to-path wiring is fully connected, so it is listed explicitly
+    autoConnect: false
+    objects:
+      - type: rf.ParallelChain
+        id: inputs
+        count: 2
+        objects:
+          - type: rf.Splitter
+            id: splitter
+      # One branch per output, each combining a weighted copy of both inputs
+      - type: rf.ParallelChain
+        id: outputs
+        count: 2
+        objects:
+          - type: rf.ParallelChain
+            id: paths
+            count: 2
+            objects:
+              - type: rf.PhaseShifter
+                id: phaseShifter
+              - type: rf.Attenuator
+                id: attenuator
+          - type: rf.Combiner
+            id: combiner
+            inputPorts: 2
+
+# Each input splitter feeds one path in each output branch (top path from
+# input 1, bottom path from input 2)
+connections:
+  - from: inputs.1.splitter.output[0]
+    to: outputs.1.paths.1.phaseShifter.input
+  - from: inputs.1.splitter.output[1]
+    to: outputs.2.paths.1.phaseShifter.input
+  - from: inputs.2.splitter.output[0]
+    to: outputs.1.paths.2.phaseShifter.input
+  - from: inputs.2.splitter.output[1]
+    to: outputs.2.paths.2.phaseShifter.input

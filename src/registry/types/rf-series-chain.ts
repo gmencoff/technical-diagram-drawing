@@ -2,7 +2,7 @@ import { ObjectTypeHandler, HandlerLookup, CompositeExpansionResult, CompositeLa
 import { AuthoringObject } from '../../types/authoring.js';
 import { SceneGraphNode, SceneGraph, ResolvedConnection, Bounds2D, Point2D } from '../../types/scene-graph.js';
 import { SvgPrimitive } from '../../types/svg-primitives.js';
-import { PropertyDefinition, ArrayPropertyDefinition } from '../../types/property-definition.js';
+import { PropertyDefinition, ArrayPropertyDefinition, BooleanPropertyDefinition } from '../../types/property-definition.js';
 import { getBounds, assignAnchorValue, shiftNodeVertically } from '../../layout-utils.js';
 
 const DEFAULT_GAP = 100;
@@ -23,6 +23,11 @@ export const rfSeriesChainHandler: ObjectTypeHandler = {
     objects: new ArrayPropertyDefinition({
       required: true,
       shortDescription: 'Array of objects connected in series',
+    }),
+    autoConnect: new BooleanPropertyDefinition({
+      required: false,
+      default: true,
+      shortDescription: 'Automatically wire each child to the next',
     }),
   } satisfies Record<string, PropertyDefinition>,
 
@@ -95,7 +100,8 @@ export const rfSeriesChainHandler: ObjectTypeHandler = {
       childResults.push({ nodes, inputPorts, outputPorts });
     }
 
-    for (let i = 0; i < childResults.length - 1; i++) {
+    const autoConnect = obj.autoConnect !== false;
+    for (let i = 0; autoConnect && i < childResults.length - 1; i++) {
       const source = childResults[i];
       const target = childResults[i + 1];
       const connections = inferConnections(source.outputPorts, target.inputPorts);

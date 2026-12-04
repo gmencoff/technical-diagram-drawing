@@ -1,0 +1,53 @@
+# Hybrid array (4 elements, partially connected 4-to-2) drawn as a
+# phased.PartitionedArray: a 4-element array plus the connections that
+# partition it into 2 subarrays
+objects:
+  - type: rf.ParallelChain
+    id: subarrays
+    count: 2
+    objects:
+      - type: rf.ParallelChain
+        id: elements
+        count: 2
+        objects:
+          - type: antenna.Element
+            id: element
+          - type: rf.PhaseShifter
+            id: phaseShifter
+          - type: rf.Attenuator
+            id: attenuator
+      - type: rf.Combiner
+        id: combiner
+        inputPorts: 2
+
+  - type: annotation.Rectangle
+    id: arrayBox
+    topLeft: subarrays.1.elements.1.element.center
+    bottomRight: subarrays.2.elements.2.element.center
+    padding: 25
+    paddingLeft: 35
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: arrayLabel
+    anchor: arrayBox.top
+    content: "Array"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold
+
+  - type: annotation.Rectangle
+    id: connectionsBox
+    topLeft: subarrays.1.elements.1.phaseShifter.center
+    bottomRight: subarrays.2.elements.2.attenuator.center
+    padding: 25
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: connectionsLabel
+    anchor: connectionsBox.top
+    content: "Connections"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold

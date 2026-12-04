@@ -1,4 +1,5 @@
 import { SceneGraph } from '../types/scene-graph.js';
+import { AuthoringConnection } from '../types/authoring.js';
 import { SymbolTable } from '../types/symbol-table.js';
 import { PipelineError } from '../errors.js';
 import { parseExpression } from '../expressions/parser.js';
@@ -21,6 +22,27 @@ export function referenceValidation(sceneGraph: SceneGraph, symbolTable: SymbolT
         if (!symbolTable.entries.has(ref)) {
           errors.push(new PipelineError('reference-validation', `"${node.id}.${propName}": unresolved reference "${ref}"`));
         }
+      }
+    }
+  }
+
+  return errors;
+}
+
+export function connectionValidation(connections: AuthoringConnection[], sceneGraph: SceneGraph): PipelineError[] {
+  const errors: PipelineError[] = [];
+  const portPaths = new Set<string>();
+  for (const node of sceneGraph.nodes) {
+    for (const feature of node.features) {
+      if (feature.kind === 'port') portPaths.add(feature.path);
+    }
+  }
+
+  for (let i = 0; i < connections.length; i++) {
+    for (const key of ['from', 'to'] as const) {
+      const path = connections[i][key];
+      if (!portPaths.has(path)) {
+        errors.push(new PipelineError('reference-validation', `connections[${i}].${key}: unknown port "${path}"`));
       }
     }
   }

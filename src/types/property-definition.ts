@@ -144,9 +144,31 @@ export class ArrayPropertyDefinition {
   }
 }
 
+export class BooleanPropertyDefinition {
+  type = 'boolean' as const;
+  required?: boolean;
+  default?: unknown;
+  shortDescription?: string;
+  longDescription?: string;
+
+  constructor(opts: BaseOptions) {
+    this.required = opts.required;
+    this.default = opts.default;
+    this.shortDescription = opts.shortDescription;
+    this.longDescription = opts.longDescription;
+  }
+
+  validate(value: unknown, propertyName: string): void {
+    if (typeof value !== 'boolean') {
+      throw new Error(`${propertyName} must be a boolean`);
+    }
+  }
+}
+
 export type PropertyDefinition =
   | StringPropertyDefinition
   | NumberPropertyDefinition
   | IntegerPropertyDefinition
   | ExpressionPropertyDefinition
-  | ArrayPropertyDefinition;
+  | ArrayPropertyDefinition
+  | BooleanPropertyDefinition;

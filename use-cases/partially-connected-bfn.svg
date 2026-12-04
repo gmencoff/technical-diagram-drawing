@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 400">
+  <g id="subarrays.1.inputs.1.phaseShifter">
+    <circle cx="65" cy="65" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M48.029437251522864 81.97056274847714 L81.97056274847714 48.029437251522864" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M81.97056274847714 48.029437251522864 L80.11440744786245 53.59790315336693 L76.40209684663307 49.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="45" y1="65" x2="50" y2="65" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="65" x2="85" y2="65" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.1.inputs.1.attenuator">
+    <rect x="110" y="54" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M110 65 L114.4 65 L115.5 61.7 L117.7 68.3 L119.9 61.7 L122.10000000000001 68.3 L124.30000000000001 61.7 L126.5 68.3 L127.6 65 L132 65" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M104.02943725152286 81.97056274847714 L137.97056274847714 48.029437251522864" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M137.97056274847714 48.029437251522864 L136.11440744786245 53.59790315336693 L132.40209684663307 49.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="65" x2="110" y2="65" stroke="#333" stroke-width="1.5" />
+    <line x1="132" y1="65" x2="137" y2="65" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.1.inputs.2.phaseShifter">
+    <circle cx="65" cy="155" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M48.029437251522864 171.97056274847714 L81.97056274847714 138.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M81.97056274847714 138.02943725152286 L80.11440744786245 143.59790315336693 L76.40209684663307 139.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="45" y1="155" x2="50" y2="155" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="155" x2="85" y2="155" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.1.inputs.2.attenuator">
+    <rect x="110" y="144" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M110 155 L114.4 155 L115.5 151.7 L117.7 158.3 L119.9 151.7 L122.10000000000001 158.3 L124.30000000000001 151.7 L126.5 158.3 L127.6 155 L132 155" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M104.02943725152286 171.97056274847714 L137.97056274847714 138.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M137.97056274847714 138.02943725152286 L136.11440744786245 143.59790315336693 L132.40209684663307 139.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="155" x2="110" y2="155" stroke="#333" stroke-width="1.5" />
+    <line x1="132" y1="155" x2="137" y2="155" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.1.combiner">
+    <circle cx="177" cy="110" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <text x="177" y="115.6" font-size="16" font-family="sans-serif" font-weight="bold" fill="#333" text-anchor="middle">Σ</text>
+    <line x1="157" y1="105" x2="162.85786437626905" y2="105" stroke="#333" stroke-width="1.5" />
+    <line x1="157" y1="115" x2="162.85786437626905" y2="115" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="110" x2="197" y2="110" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.2.inputs.1.phaseShifter">
+    <circle cx="65" cy="245" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M48.029437251522864 261.97056274847716 L81.97056274847714 228.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M81.97056274847714 228.02943725152286 L80.11440744786245 233.59790315336693 L76.40209684663307 229.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="45" y1="245" x2="50" y2="245" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="245" x2="85" y2="245" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.2.inputs.1.attenuator">
+    <rect x="110" y="234" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M110 245 L114.4 245 L115.5 241.7 L117.7 248.3 L119.9 241.7 L122.10000000000001 248.3 L124.30000000000001 241.7 L126.5 248.3 L127.6 245 L132 245" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M104.02943725152286 261.97056274847716 L137.97056274847714 228.02943725152286" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M137.97056274847714 228.02943725152286 L136.11440744786245 233.59790315336693 L132.40209684663307 229.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="245" x2="110" y2="245" stroke="#333" stroke-width="1.5" />
+    <line x1="132" y1="245" x2="137" y2="245" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.2.inputs.2.phaseShifter">
+    <circle cx="65" cy="335" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M48.029437251522864 351.97056274847716 L81.97056274847714 318.02943725152284" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M81.97056274847714 318.02943725152284 L80.11440744786245 323.5979031533669 L76.40209684663307 319.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="45" y1="335" x2="50" y2="335" stroke="#333" stroke-width="1.5" />
+    <line x1="80" y1="335" x2="85" y2="335" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.2.inputs.2.attenuator">
+    <rect x="110" y="324" width="22" height="22" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M110 335 L114.4 335 L115.5 331.7 L117.7 338.3 L119.9 331.7 L122.10000000000001 338.3 L124.30000000000001 331.7 L126.5 338.3 L127.6 335 L132 335" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M104.02943725152286 351.97056274847716 L137.97056274847714 318.02943725152284" stroke="#333" stroke-width="1.5" fill="none" />
+    <path d="M137.97056274847714 318.02943725152284 L136.11440744786245 323.5979031533669 L132.40209684663307 319.88559255213755 Z" stroke="#333" stroke-width="1.5" fill="#333" />
+    <line x1="105" y1="335" x2="110" y2="335" stroke="#333" stroke-width="1.5" />
+    <line x1="132" y1="335" x2="137" y2="335" stroke="#333" stroke-width="1.5" />
+  </g>
+  <g id="subarrays.2.combiner">
+    <circle cx="177" cy="290" r="15" stroke="#333" stroke-width="1.5" fill="none" />
+    <text x="177" y="295.6" font-size="16" font-family="sans-serif" font-weight="bold" fill="#333" text-anchor="middle">Σ</text>
+    <line x1="157" y1="285" x2="162.85786437626905" y2="285" stroke="#333" stroke-width="1.5" />
+    <line x1="157" y1="295" x2="162.85786437626905" y2="295" stroke="#333" stroke-width="1.5" />
+    <line x1="192" y1="290" x2="197" y2="290" stroke="#333" stroke-width="1.5" />
+  </g>
+  <line x1="85" y1="65" x2="105" y2="65" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="155" x2="105" y2="155" stroke="#333" stroke-width="1.5" />
+  <line x1="137" y1="65" x2="157" y2="105" stroke="#333" stroke-width="1.5" />
+  <line x1="137" y1="155" x2="157" y2="115" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="245" x2="105" y2="245" stroke="#333" stroke-width="1.5" />
+  <line x1="85" y1="335" x2="105" y2="335" stroke="#333" stroke-width="1.5" />
+  <line x1="137" y1="245" x2="157" y2="285" stroke="#333" stroke-width="1.5" />
+  <line x1="137" y1="335" x2="157" y2="295" stroke="#333" stroke-width="1.5" />
+</svg>

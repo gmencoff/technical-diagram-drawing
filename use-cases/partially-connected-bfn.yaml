@@ -1,0 +1,16 @@
+objects:
+  - type: rf.ParallelChain
+    id: subarrays
+    count: 2
+    objects:
+      - type: rf.ParallelChain
+        id: inputs
+        count: 2
+        objects:
+          - type: rf.PhaseShifter
+            id: phaseShifter
+          - type: rf.Attenuator
+            id: attenuator
+      - type: rf.Combiner
+        id: combiner
+        inputPorts: 2

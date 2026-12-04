@@ -16,5 +16,19 @@ objects:
       - type: rf.Combiner
         id: combiner
         inputPorts: 2
-      - type: rf.ADC
-        id: adc
+
+  - type: annotation.Rectangle
+    id: analogBox
+    topLeft: subarrays.1.elements.1.phaseShifter.center
+    bottomRight: subarrays.2.elements.2.attenuator.center
+    padding: 25
+    paddingRight: 73
+    strokeDasharray: "5 3"
+
+  - type: annotation.Text
+    id: analogLabel
+    anchor: analogBox.top
+    content: "Beamforming Network"
+    offsetY: -8
+    fontSize: 11
+    fontWeight: bold

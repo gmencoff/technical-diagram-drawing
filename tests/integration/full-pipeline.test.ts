@@ -220,3 +220,167 @@ objects:
     expect(result.success).toBe(true);
   });
 });
+
+describe('explicit connections', () => {
+  const baseYaml = `
+objects:
+  - type: rf.ParallelChain
+    id: delays
+    count: 2
+    objects:
+      - type: rf.TimeDelay
+        id: delay
+`;
+
+  it('draws a line for each explicit connection', () => {
+    const { success, svg } = renderDiagram(`${baseYaml}
+connections:
+  - from: delays.1.delay.output
+    to: delays.2.delay.input
+`);
+    expect(success).toBe(true);
+    expect(svg).toMatch(/<line x1="[\d.]+" y1="[\d.]+" x2="[\d.]+" y2="[\d.]+" stroke="#333" stroke-width="1.5" \/>\n<\/svg>/);
+  });
+
+  it('reports an unknown port in a connection', () => {
+    const result = renderDiagram(`${baseYaml}
+connections:
+  - from: delays.1.delay.output
+    to: delays.3.delay.input
+`);
+    expect(result.success).toBe(false);
+    expect(result.errors![0].message).toContain('unknown port "delays.3.delay.input"');
+  });
+
+  it('requires from and to strings', () => {
+    const result = renderDiagram(`${baseYaml}
+connections:
+  - from: delays.1.delay.output
+`);
+    expect(result.success).toBe(false);
+    expect(result.errors![0].message).toContain('connections[0] must have a non-empty "to" string');
+  });
+
+  it('skips series wiring when autoConnect is false', () => {
+    const chain = (autoConnect: boolean) => `
+objects:
+  - type: rf.SeriesChain
+    id: chain
+    autoConnect: ${autoConnect}
+    objects:
+      - type: rf.TimeDelay
+        id: a
+      - type: rf.TimeDelay
+        id: b
+`;
+    const countLines = (svg: string) => (svg.match(/^  <line/gm) ?? []).length;
+    expect(countLines(renderDiagram(chain(true)).svg!)).toBe(1);
+    expect(countLines(renderDiagram(chain(false)).svg!)).toBe(0);
+  });
+
+  it('renders the hybrid array digital beamformer use case', () => {
+    const yamlSource = readFileSync('use-cases/hybrid-array-digital-beamformer.yaml', 'utf-8');
+    const result = renderDiagram(yamlSource);
+    expect(result.success).toBe(true);
+  });
+});
+
+describe('rf.Splitter', () => {
+  const splitterYaml = (outputs: number) => `
+objects:
+  - type: rf.SeriesChain
+    id: chain
+    objects:
+      - type: rf.TimeDelay
+        id: delay
+      - type: rf.Splitter
+        id: splitter
+        outputPorts: ${outputs}
+      - type: rf.ParallelChain
+        id: loads
+        count: ${outputs}
+        objects:
+          - type: rf.Attenuator
+            id: attenuator
+`;
+
+  it('renders a rectangle with one input branching to each output', () => {
+    const { success, svg } = renderDiagram(splitterYaml(2));
+    expect(success).toBe(true);
+    const group = svg!.match(/<g id="splitter">[\s\S]*?<\/g>/)![0];
+    expect((group.match(/<rect/g) ?? []).length).toBe(1);
+    // input wire + (branch + output stub) per output
+    expect((group.match(/<line/g) ?? []).length).toBe(1 + 2 * 2);
+  });
+
+  it('wires each output to a downstream path', () => {
+    const { success, svg } = renderDiagram(splitterYaml(3));
+    expect(success).toBe(true);
+    const topLevelLines = (svg!.match(/^  <line/gm) ?? []).length;
+    // delay -> splitter, plus one wire per splitter output
+    expect(topLevelLines).toBe(1 + 3);
+  });
+});
+
+describe('rf.Wire', () => {
+  it('draws a straight line that aligns with a splitter in a column', () => {
+    const { success, svg } = renderDiagram(`
+objects:
+  - type: layout.Group
+    id: column
+    direction: top-to-bottom
+    gap: 40
+    objects:
+      - type: rf.Wire
+        id: wire
+      - type: rf.Splitter
+        id: splitter
+`);
+    expect(success).toBe(true);
+    const wire = svg!.match(/<g id="wire">\s*<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/)!;
+    const splitterInput = svg!.match(/<g id="splitter">[\s\S]*?<line x1="([\d.]+)"/)!;
+    expect(wire[2]).toBe(wire[4]);
+    expect(wire[1]).toBe(splitterInput[1]);
+  });
+});
+
+describe('annotation.Brace', () => {
+  const braceYaml = (side: string) => `
+objects:
+  - type: rf.ParallelChain
+    id: paths
+    count: 2
+    objects:
+      - type: rf.Attenuator
+        id: attenuator
+  - type: annotation.Brace
+    id: brace
+    from: paths.1.attenuator.center
+    to: paths.2.attenuator.center
+    side: ${side}
+    padding: 5
+    label: "Group"
+`;
+
+  it('draws a left brace spanning the points, tip at the midpoint, with a rotated label', () => {
+    const { success, svg } = renderDiagram(braceYaml('left'));
+    expect(success).toBe(true);
+    const d = svg!.match(/<path d="(M[^"]*Q[^"]*)"/)![1];
+    const nums = d.match(/-?[\d.]+/g)!.map(Number);
+    const ys = nums.filter((_, i) => i % 2 === 1);
+    const xs = nums.filter((_, i) => i % 2 === 0);
+    // Span is padded by 5 at both ends; the tip is the leftmost point
+    const top = Math.min(...ys);
+    const bottom = Math.max(...ys);
+    const tipIndex = xs.indexOf(Math.min(...xs));
+    expect(ys[tipIndex]).toBeCloseTo((top + bottom) / 2);
+    expect(svg).toMatch(/<text[^>]*transform="rotate\(-90[^>]*>Group<\/text>/);
+  });
+
+  it('places a top brace label above the tip without rotation', () => {
+    const { success, svg } = renderDiagram(braceYaml('top'));
+    expect(success).toBe(true);
+    const text = svg!.match(/<text[^>]*>Group<\/text>/)![0];
+    expect(text).not.toContain('transform');
+  });
+});
